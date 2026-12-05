@@ -27,12 +27,12 @@ def page(title, body, desc, depth=0):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#f2f2f7">
 <link rel="icon" href="{up}assets/icon-180.png">
 <link rel="apple-touch-icon" href="{up}assets/icon-180.png">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://getheed.co/assets/mark.png">
+<meta property="og:image" content="https://getheed.co/assets/app-icon.png">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>
@@ -82,7 +82,7 @@ chips = "\n".join(
     f'<i style="filter:{h}"></i>{n}</button>' for n, s, h in BANDS)
 
 home = f"""<header class="top">
-  <a class="brand" href="./"><span class="appicon"><img src="assets/icon-180.png" alt="" width="28" height="28"></span>Heed</a>
+  <a class="brand" href="./"><img class="appicon" src="assets/icon-180.png" alt="" width="30" height="30">Heed</a>
   <a class="pill" href="{JOIN}">Get early access</a>
 </header>
 <main class="home">
@@ -92,7 +92,6 @@ home = f"""<header class="top">
       <h1>Spend more of the day off your phone.</h1>
       <p class="lede">Heed blocks the apps that pull you in, shows how the day really went, and points you at something better to do.</p>
       <a class="button" href="{JOIN}">Get early access</a>
-      <p class="soon">Coming soon to the App Store.</p>
     </div>
     <figure class="gauge" aria-label="An example day: awareness 74, steady day">
       <svg viewBox="0 0 300 220" aria-hidden="true">
@@ -114,7 +113,7 @@ home = f"""<header class="top">
   </section>
 
   <section class="mark-row">
-    <img src="assets/mark.png" alt="A phone with an orange sticker over its camera" width="1000" height="1000" loading="lazy">
+    <img src="assets/app-icon.png" alt="Heed's app icon: an orange H sticker over a phone's camera" width="512" height="512" loading="lazy">
     <div>
       <h2>Your data stays yours</h2>
       <p>Your Screen Time never leaves your iPhone. No ads, nothing sold, no tracking across other apps.</p>

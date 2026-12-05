@@ -1,6 +1,7 @@
-/* Heed's site. Tokens follow the app (Soma/Tokens): dark first, the zinc ramp, one typeface (Allo).
-   Colour lives on the hero's sky (the day's colour, like Today) and on each idea's own card (onboarding's
-   OBBrand colours); everything else stays neutral. */
+/* Heed's site, in the app's white look. Tokens follow the app's light values (Soma/Tokens): Apple's
+   grouped grey page, white cards, near-black ink, soft shadows, one typeface (Allo). Colour lives on the
+   hero's sky (the day's colour, which keeps its colour in light, like Today) and on each idea's own card
+   (onboarding's OBBrand colours); everything else stays neutral. */
 @font-face {
   font-family: "Allo";
   src: url("AlloVariable.ttf") format("truetype");
@@ -8,17 +9,17 @@
   font-display: swap;
 }
 :root {
-  --page: #09090b;      /* zinc-950 */
-  --panel: #18181b;     /* zinc-900 */
-  --card: #27272a;      /* zinc-800 */
-  --line: #27272a;
-  --ink: #fafafa;
-  --ink2: #a1a1aa;
-  --ink3: #71717a;
+  --page: #f2f2f7;      /* systemGroupedBackground */
+  --card: #ffffff;
+  --line: rgba(60,60,67,.12);
+  --ink: #09090b;
+  --ink2: #52525b;
+  --ink3: #8e8e93;
   --sky0: #6E33FF; --sky1: #8E50FF; --sky2: #AE6CFE; --sky3: #C89BF8;  /* Colors.skyStop0–3 */
+  --lift: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
   --r-card: 28px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--page); }
@@ -40,104 +41,105 @@ p { text-wrap: pretty; }
   max-width: 1080px; margin: 0 auto; padding: 18px 20px;
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; text-decoration: none; }
-.appicon { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(180deg, #fff, #bfbfbf); display: grid; place-items: center; overflow: hidden; }
-.appicon img { width: 34px; height: 34px; }
+.appicon { border-radius: 7px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .pill {
   text-decoration: none; font-size: 15px; font-weight: 600; padding: 9px 16px; border-radius: 999px;
-  background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+  background: rgba(255,255,255,.7); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px var(--line), 0 2px 8px rgba(0,0,0,.05);
 }
 
-/* Hero: Today's sky */
+/* Hero: Today's sky, rising out of the white page */
 .home { flex: 1; width: 100%; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: min(920px, 100svh);
+  min-height: min(980px, 100svh);
   display: grid; align-content: center; justify-items: center; gap: 28px;
-  padding: 120px 20px 72px; text-align: center;
+  padding: 120px 20px 64px; text-align: center;
 }
 .sky {
   position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(120% 70% at 50% 108%, var(--sky3) 0%, var(--sky2) 22%, var(--sky1) 42%, var(--sky0) 62%, transparent 86%),
-    radial-gradient(60% 40% at 82% 96%, rgba(255,160,220,.35), transparent 70%),
-    var(--page);
+    radial-gradient(140% 74% at 50% 104%, var(--sky3) 0%, var(--sky2) 24%, var(--sky1) 46%, var(--sky0) 68%, transparent 92%),
+    radial-gradient(60% 36% at 82% 98%, rgba(255,160,220,.4), transparent 70%);
   transition: filter .9s var(--ease);
 }
-.sky::after { /* the top falls into the page, and the foot into the next section */
+.sky::after { /* the top melts into the page, and the foot back into it */
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(9,9,11,.7) 0%, rgba(9,9,11,0) 45%, rgba(9,9,11,0) 82%, var(--page) 100%);
+  background: linear-gradient(180deg, var(--page) 0%, rgba(242,242,247,.9) 26%, rgba(242,242,247,0) 44%, rgba(242,242,247,0) 88%, var(--page) 100%);
 }
 .hero-in { max-width: 720px; display: grid; justify-items: center; gap: 18px; }
 .hero h1 { font-size: clamp(40px, 8.4vw, 76px); line-height: 1.02; letter-spacing: -0.035em; }
-.lede { font-size: clamp(18px, 2.6vw, 21px); color: rgba(255,255,255,.78); margin: 0; max-width: 560px; }
+.lede { font-size: clamp(18px, 2.6vw, 21px); color: var(--ink2); margin: 0; max-width: 560px; }
 .button {
   display: inline-block; text-decoration: none; font-weight: 600; font-size: 17px;
-  background: var(--ink); color: var(--page); padding: 15px 28px; border-radius: 999px; margin-top: 6px;
+  background: var(--ink); color: #fff; padding: 15px 28px; border-radius: 999px; margin-top: 6px;
   transition: transform .2s var(--ease);
 }
 .button:active { transform: scale(.97); }
-.soon { color: rgba(255,255,255,.6); margin: 0; font-size: 15px; }
+.soon { color: var(--ink3); margin: 0; font-size: 15px; }
 
-/* The awareness arc and its bead */
-.gauge { margin: 8px 0 0; position: relative; width: min(340px, 82vw); }
+/* The awareness arc and its bead, white on the sky as on Today */
+.gauge { margin: 8px 0 0; position: relative; width: min(340px, 82vw); color: #fff; }
 .gauge svg { width: 100%; display: block; overflow: visible; }
 .gauge .track, .gauge .fill { fill: none; stroke-width: 14; stroke-linecap: round; }
-.gauge .track { stroke: rgba(255,255,255,.18); }
-.gauge .fill { stroke: rgba(255,255,255,.92); stroke-dasharray: 100 100; }
-.gauge .bead { fill: #fff; filter: drop-shadow(0 0 10px rgba(255,255,255,.7)); }
-.gauge figcaption {
-  position: absolute; left: 0; right: 0; top: 40%; display: grid; gap: 2px; justify-items: center;
-}
+.gauge .track { stroke: rgba(255,255,255,.28); }
+.gauge .fill { stroke: rgba(255,255,255,.95); stroke-dasharray: 100 100; }
+.gauge .bead { fill: #fff; filter: drop-shadow(0 0 10px rgba(255,255,255,.75)); }
+.gauge figcaption { position: absolute; left: 0; right: 0; top: 40%; display: grid; gap: 2px; justify-items: center; }
 .gauge b { font-size: clamp(64px, 16vw, 84px); line-height: 1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.gauge span { color: rgba(255,255,255,.8); font-size: 17px; }
+.gauge span { color: rgba(255,255,255,.88); font-size: 17px; }
+
+.try { display: grid; justify-items: center; gap: 14px; max-width: 560px; }
+.try p { margin: 0; color: rgba(255,255,255,.88); font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chip {
+  font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; color: #fff;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 10px;
+  border-radius: 999px; border: 0;
+  background: rgba(255,255,255,.18); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.3);
+  transition: color .2s, background .2s, box-shadow .2s;
+}
+.chip i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 70%, var(--sky3), var(--sky1) 55%, var(--sky0)); box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
+.chip[aria-pressed="true"] { color: var(--ink); background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.chip:focus-visible, .button:focus-visible, .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Sections */
 section:not(.hero) { max-width: 1080px; margin: 0 auto; padding: 72px 20px; }
 section h2 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; letter-spacing: -0.025em; }
 section > p { color: var(--ink2); font-size: 19px; max-width: 560px; margin: 14px 0 0; }
 
-.try { display: grid; justify-items: center; gap: 14px; max-width: 560px; }
-.try p { margin: 0; color: rgba(255,255,255,.75); font-size: 15px; }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chip {
-  font: inherit; font-size: 15px; font-weight: 500; color: var(--ink2); cursor: pointer;
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 10px;
-  border-radius: 999px; border: 0; background: rgba(9,9,11,.45); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); color: rgba(255,255,255,.75);
-  transition: color .2s, background .2s, box-shadow .2s;
-}
-.chip i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 70%, var(--sky3), var(--sky1) 55%, var(--sky0)); }
-.chip[aria-pressed="true"] { color: var(--page); background: var(--ink); box-shadow: none; }
-.chip:focus-visible, .button:focus-visible, .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
 .ideas h2 { text-align: center; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 36px; }
 .idea {
   position: relative; overflow: hidden; isolation: isolate;
-  background: var(--panel); border-radius: var(--r-card); padding: 26px 24px 30px; min-height: 280px;
+  background: var(--card); border-radius: var(--r-card); padding: 26px 24px 30px; min-height: 290px;
   display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: var(--lift);
 }
 .idea::before { /* onboarding's light, rising from the foot in the idea's own colours */
-  content: ""; position: absolute; inset: 0; z-index: -1;
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .45;
   background:
-    radial-gradient(120% 75% at 25% 120%, var(--c1), transparent 72%),
-    radial-gradient(80% 60% at 90% 115%, var(--c2), transparent 70%);
+    radial-gradient(120% 70% at 25% 125%, var(--c1), transparent 72%),
+    radial-gradient(80% 55% at 90% 120%, var(--c2), transparent 70%);
 }
 .idea .glyph {
   position: absolute; top: 24px; left: 24px; width: 48px; height: 48px; border-radius: 14px;
   display: grid; place-items: center; background: linear-gradient(160deg, var(--c1), var(--c2));
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--c2) 30%, transparent);
 }
 .idea svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .idea h3 { font-size: 24px; letter-spacing: -0.01em; }
-.idea p { margin: 0; color: rgba(255,255,255,.75); }
+.idea p { margin: 0; color: var(--ink2); }
 .session   { --c1: #5856D6; --c2: #6B4DF2; }  /* systemIndigo → violet */
 .swap      { --c1: #30B0C7; --c2: #33BF8C; }  /* systemTeal → green */
 .event     { --c1: #FF7366; --c2: #F24D8C; }  /* coral → pink */
 .awareness { --c1: #FFC759; --c2: #FF8C4D; }  /* amber → orange */
 
-.mark-row { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 48px; align-items: center; }
-.mark-row img { width: 100%; height: auto; border-radius: 22.5%; background: linear-gradient(180deg, #fff, #bfbfbf); }
+.mark-row {
+  display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 48px; align-items: center;
+}
+.mark-row img { width: 100%; height: auto; border-radius: 22.5%; box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.12); }
 .mark-row p { color: var(--ink2); font-size: 19px; margin: 14px 0 18px; }
 .link { color: var(--ink); text-underline-offset: 4px; }
 
@@ -146,7 +148,7 @@ section > p { color: var(--ink2); font-size: 19px; max-width: 560px; margin: 14p
 
 @media (max-width: 720px) {
   .mark-row { grid-template-columns: 1fr; gap: 28px; text-align: center; justify-items: center; }
-  .mark-row img { width: min(260px, 70vw); }
+  .mark-row img { width: min(220px, 60vw); }
   section:not(.hero) { padding: 56px 16px; }
   .top { padding: 14px 16px; }
 }
@@ -167,7 +169,7 @@ main.doc { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 48px
 .doc h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 24px 0 6px; }
 .back { color: var(--ink2); text-decoration: none; font-size: 15px; }
 .back::before { content: "‹ "; }
-.updated { color: var(--ink2); font-size: 15px; margin: 0 0 32px; }
+.updated { color: var(--ink3); font-size: 15px; margin: 0 0 32px; }
 .doc section { padding: 20px 0; border-top: 1px solid var(--line); max-width: none; margin: 0; }
 .doc h2 { font-size: 19px; margin: 0 0 8px; letter-spacing: 0; }
 .doc p { margin: 0; color: var(--ink2); font-size: 17px; }
